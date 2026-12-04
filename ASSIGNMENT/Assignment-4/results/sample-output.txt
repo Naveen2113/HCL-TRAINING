@@ -1,0 +1,15 @@
+Student ID: 101
+Student Name: Naveen
+Marks: 95.0
+Grade: A+
+-------------------------
+Student ID: 102
+Student Name: Rahul
+Marks: 82.0
+Grade: A
+-------------------------
+Student ID: 103
+Student Name: Priya
+Marks: 68.0
+Grade: C
+-------------------------
