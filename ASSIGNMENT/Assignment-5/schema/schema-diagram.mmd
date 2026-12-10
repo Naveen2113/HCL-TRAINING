@@ -1,0 +1,28 @@
+erDiagram
+    STUDENTS {
+        int student_id PK "AUTO_INCREMENT"
+        varchar first_name "NOT NULL"
+        varchar last_name "NOT NULL"
+        varchar email UK "NOT NULL, UNIQUE"
+        int age "NOT NULL"
+        varchar gender "NOT NULL"
+        varchar city "NOT NULL"
+    }
+
+    COURSES {
+        int course_id PK "AUTO_INCREMENT"
+        varchar course_name "NOT NULL"
+        varchar course_duration "NOT NULL"
+        decimal course_fee "NOT NULL"
+    }
+
+    ENROLLMENTS {
+        int enrollment_id PK "AUTO_INCREMENT"
+        int student_id FK "NOT NULL -> students.student_id"
+        int course_id FK "NOT NULL -> courses.course_id"
+        date enrollment_date "NOT NULL"
+        int marks "Nullable"
+    }
+
+    STUDENTS ||--o{ ENROLLMENTS : "enrolls in"
+    COURSES ||--o{ ENROLLMENTS : "has"
