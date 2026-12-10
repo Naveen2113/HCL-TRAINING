@@ -5,7 +5,7 @@
 
 ## 2. Assessment Details
 - **Program:** HCL Training Program
-- **Assessment:** Assessment 2 – Question 2
+- **Assessment:** Assessment 2 – Question 1
 - **Language & Version:** Java 21 (compatible with Java 17+)
 - **Topic:** Modern Java Features (Streams, Lambdas, Optional, Immutable Collections, and CompletableFuture)
 
