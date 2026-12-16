@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: course-service
+
+server:
+  port: 8080
+
+app:
+  course:
+    app-name: Course Service
+    default-duration: 30
+    max-courses: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Course management service for Spring Boot fundamentals
+    version: 1.0.0

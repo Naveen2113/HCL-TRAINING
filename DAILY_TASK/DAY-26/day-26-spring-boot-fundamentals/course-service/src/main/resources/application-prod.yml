@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: course-service-prod
+
+server:
+  port: 9090
+
+logging:
+  level:
+    root: WARN
+    com.hcl.courseservice: INFO
+
+app:
+  course:
+    app-name: Course Service (PROD)
+    default-duration: 45
+    max-courses: 500
+
+info:
+  app:
+    environment: production

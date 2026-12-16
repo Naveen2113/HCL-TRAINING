@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: course-service-dev
+
+server:
+  port: 8081
+
+logging:
+  level:
+    com.hcl.courseservice: DEBUG
+
+app:
+  course:
+    app-name: Course Service (DEV)
+    default-duration: 15
+    max-courses: 25
+
+info:
+  app:
+    environment: development
