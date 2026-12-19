@@ -1,0 +1,242 @@
+{
+  "info": {
+    "_postman_id": "day29-books-api",
+    "name": "Day 29 - Books API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "bookId",
+      "value": "1"
+    },
+    {
+      "key": "authorId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "GET books JSON",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/books"
+          }
+        },
+        {
+          "name": "GET books XML",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": "{{baseUrl}}/books"
+          }
+        },
+        {
+          "name": "GET book by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "POST book JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"1984\",\n  \"isbn\": \"9780451524935\",\n  \"genre\": \"Dystopian\",\n  \"publishedYear\": 1949,\n  \"authorId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/books"
+          }
+        },
+        {
+          "name": "POST book XML",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/xml"
+              },
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<BookRequest><title>Animal Farm</title><isbn>9780451526342</isbn><genre>Political satire</genre><publishedYear>1945</publishedYear><authorId>1</authorId></BookRequest>"
+            },
+            "url": "{{baseUrl}}/books"
+          }
+        },
+        {
+          "name": "PUT replace book",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"1984 Revised\",\n  \"isbn\": \"9780451524935-REV\",\n  \"genre\": \"Dystopian\",\n  \"publishedYear\": 1949,\n  \"authorId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "PATCH one field only",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/merge-patch+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"genre\": \"Classic Fiction\"\n}"
+            },
+            "url": "{{baseUrl}}/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "PATCH multiple fields",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/merge-patch+json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publishedYear\": 1950,\n  \"authorId\": 2\n}"
+            },
+            "url": "{{baseUrl}}/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "DELETE book",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/books/{{bookId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authors and nested resource",
+      "item": [
+        {
+          "name": "GET authors",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/authors"
+          }
+        },
+        {
+          "name": "POST author",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"George Orwell\",\n  \"bio\": \"English novelist and essayist.\"\n}"
+            },
+            "url": "{{baseUrl}}/authors"
+          }
+        },
+        {
+          "name": "GET author by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/authors/{{authorId}}"
+          }
+        },
+        {
+          "name": "PUT author",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"R. K. Narayan\",\n  \"bio\": \"Indian novelist.\"\n}"
+            },
+            "url": "{{baseUrl}}/authors/{{authorId}}"
+          }
+        },
+        {
+          "name": "Nested GET author books (XML)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/xml"
+              }
+            ],
+            "url": "{{baseUrl}}/authors/{{authorId}}/books"
+          }
+        },
+        {
+          "name": "DELETE author",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/authors/{{authorId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
