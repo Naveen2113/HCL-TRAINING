@@ -1,0 +1,1902 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Books API",
+    "description": "RESTful API for managing books and authors. Supports JSON and XML content negotiation, Bean Validation, custom ISBN verification, and RFC 7807 ProblemDetail error responses.",
+    "contact": {
+      "name": "HCL Training - Books API Team",
+      "email": "books-api@example.com"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Local development server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Categories",
+      "description": "Operations for managing book categories"
+    },
+    {
+      "name": "Authors",
+      "description": "CRUD operations for authors and their books"
+    },
+    {
+      "name": "Categories",
+      "description": "CRUD operations for book categories"
+    },
+    {
+      "name": "Authors",
+      "description": "Operations for managing authors and retrieving their books"
+    },
+    {
+      "name": "Books",
+      "description": "Operations for managing, searching, paginating, and borrowing books"
+    },
+    {
+      "name": "Books",
+      "description": "CRUD, search, pagination, and borrowing operations for books"
+    }
+  ],
+  "paths": {
+    "/api/categories/{id}": {
+      "get": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "Get category by ID",
+        "description": "Retrieves a single category by its identifier.",
+        "operationId": "one",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Category ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Category not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "Update a category",
+        "description": "Updates a category's name and description by ID.",
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Category ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Category updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Category not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate name or concurrent update conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "Delete a category",
+        "description": "Deletes an existing category by ID.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Category ID",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Category deleted"
+          },
+          "404": {
+            "description": "Category not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/{id}": {
+      "get": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Get book by ID",
+        "description": "Retrieves a single book DTO by its unique identifier.",
+        "operationId": "one_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the book",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Book found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Book not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Replace an existing book",
+        "description": "Replaces an existing book by ID. Supplying a stale `version` triggers HTTP 409 Conflict (optimistic locking).",
+        "operationId": "replace",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the book",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookRequest"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/BookRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Book replaced successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed or malformed request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Book or author not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate ISBN or optimistic locking version conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Delete a book",
+        "description": "Deletes an existing book from the catalog by ID.",
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the book",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Book deleted successfully"
+          },
+          "404": {
+            "description": "Book not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Partially update a book",
+        "description": "Updates one or more supplied fields on an existing book. Supports optimistic locking via optional `version`.",
+        "operationId": "patch",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the book",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookPatchRequest"
+              }
+            },
+            "application/merge-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookPatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Book updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No fields supplied or invalid field values",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Book or author not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate ISBN or optimistic locking version conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/authors/{id}": {
+      "get": {
+        "tags": [
+          "Authors"
+        ],
+        "summary": "Get author by ID",
+        "description": "Retrieves a single author by its unique identifier.",
+        "operationId": "one_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the author",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Author found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Author not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Authors"
+        ],
+        "summary": "Update an author",
+        "description": "Updates an existing author's details by ID.",
+        "operationId": "update_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the author",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorRequest"
+              }
+            },
+            "application/xml": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Author updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed or malformed request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Author not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Database or concurrent modification conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Authors"
+        ],
+        "summary": "Delete an author",
+        "description": "Deletes an existing author by ID.",
+        "operationId": "delete_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the author",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Author deleted successfully"
+          },
+          "404": {
+            "description": "Author not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Cannot delete author with existing books",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "List categories (paginated)",
+        "description": "Returns a paginated, sorted list of category DTOs.",
+        "operationId": "all",
+        "parameters": [
+          {
+            "name": "pageable",
+            "in": "query",
+            "description": "Pagination parameters, e.g. ?page=0&size=10&sort=name,asc",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Pageable"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Categories retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unsupported sort field",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "Create a category",
+        "description": "Validates and creates a new book category.",
+        "operationId": "create",
+        "requestBody": {
+          "description": "Category to create",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryRequest"
+              },
+              "examples": {
+                "CreateCategory": {
+                  "description": "CreateCategory",
+                  "value": {
+                    "name": "Classic Fiction",
+                    "description": "Timeless literary works"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Category created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Category name already exists",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books": {
+      "get": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "List books (paginated and sorted)",
+        "description": "Returns a paginated list of books as DTOs using @EntityGraph to prevent N+1 queries. Supports sorting by title, author, createdDate, publishedYear, genre, isbn, or id.",
+        "operationId": "all_1",
+        "parameters": [
+          {
+            "name": "pageable",
+            "in": "query",
+            "description": "Pagination and sorting parameters, e.g. ?page=0&size=5&sort=title,asc",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Pageable"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Books page retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unsupported sort field or invalid pagination parameter",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Create a new book",
+        "description": "Validates and persists a new book linked to an existing author.",
+        "operationId": "create_1",
+        "requestBody": {
+          "description": "Book details to create",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookRequest"
+              },
+              "examples": {
+                "CreateBookExample": {
+                  "description": "CreateBookExample",
+                  "value": {
+                    "title": "The Alchemist",
+                    "isbn": "9780062315007",
+                    "genre": "Fiction",
+                    "publishedYear": 1988,
+                    "authorId": 1,
+                    "totalCopies": 3
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Book created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed or malformed JSON/XML",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Referenced author not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate ISBN conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/{id}/returns": {
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Return a borrowed book",
+        "description": "Transactionally marks the borrower's active loan as RETURNED and increments availableCopies.",
+        "operationId": "returnBook",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the book",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BorrowBookRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Book returned successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BorrowRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Book or active borrow record not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Concurrent modification conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/{id}/borrows": {
+      "get": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Get borrow history for a book",
+        "description": "Returns borrow/return audit records for the specified book.",
+        "operationId": "borrowHistory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the book",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Borrow history retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BorrowRecordResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Book not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Borrow a book",
+        "description": "Transactionally decrements availableCopies and records the loan. Rolls back completely if the borrower already has an active loan or no copies remain.",
+        "operationId": "borrow",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the book",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BorrowBookRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Book borrowed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BorrowRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid borrow request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Book not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "No copies available, duplicate active loan, or concurrent conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/authors": {
+      "get": {
+        "tags": [
+          "Authors"
+        ],
+        "summary": "List all authors",
+        "description": "Retrieves all authors as DTOs.",
+        "operationId": "all_2",
+        "responses": {
+          "200": {
+            "description": "Authors retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuthorResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Authors"
+        ],
+        "summary": "Create a new author",
+        "description": "Creates a new author record after validating the request payload.",
+        "operationId": "create_2",
+        "requestBody": {
+          "description": "Author details to create",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorRequest"
+              },
+              "examples": {
+                "CreateAuthorExample": {
+                  "description": "CreateAuthorExample",
+                  "value": {
+                    "name": "Rabindranath Tagore",
+                    "bio": "Bengali polymath and Nobel laureate."
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Author created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed or malformed request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with existing author constraint",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/search": {
+      "get": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Search books",
+        "description": "Searches books using Spring Data JPA derived queries and JPQL JOIN FETCH (by isbn, title, or author substring).",
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "title",
+            "in": "query",
+            "description": "Exact book title",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Malgudi Days"
+          },
+          {
+            "name": "author",
+            "in": "query",
+            "description": "Case-insensitive author name substring",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "narayan"
+          },
+          {
+            "name": "isbn",
+            "in": "query",
+            "description": "Exact ISBN",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": 9788185986005
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching books retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/authors/{id}/books": {
+      "get": {
+        "tags": [
+          "Authors"
+        ],
+        "summary": "List books by author",
+        "description": "Returns all books written by the specified author as DTOs.",
+        "operationId": "booksByAuthor",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the author",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Books retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Author not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CategoryRequest": {
+        "type": "object",
+        "description": "Request payload for creating or updating a book category",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique category name",
+            "example": "Classic Fiction",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Optional description of the category",
+            "example": "Timeless literary works",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Expected optimistic locking version for updates",
+            "example": 0,
+            "minimum": 0
+          }
+        }
+      },
+      "CategoryResponse": {
+        "type": "object",
+        "description": "Category representation returned by the API",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Category ID",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "Category name",
+            "example": "Classic Fiction"
+          },
+          "description": {
+            "type": "string",
+            "description": "Category description",
+            "example": "Timeless literary works"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Optimistic locking version",
+            "example": 0
+          }
+        }
+      },
+      "ProblemDetail": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string",
+            "format": "uri"
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "BookRequest": {
+        "type": "object",
+        "description": "Request payload for creating or replacing a book",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the book",
+            "example": 1984,
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "isbn": {
+            "type": "string",
+            "description": "Valid ISBN-10 or ISBN-13 (hyphens and spaces are ignored)",
+            "example": 9780451524935,
+            "minLength": 1
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre of the book",
+            "example": "Dystopian",
+            "maxLength": 60,
+            "minLength": 0
+          },
+          "publishedYear": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Year the book was originally published",
+            "example": 1949,
+            "minimum": 1
+          },
+          "authorId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Identifier of an existing author",
+            "example": 1,
+            "minimum": 1
+          },
+          "totalCopies": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Total copies in inventory (defaults to 3 when omitted)",
+            "example": 3,
+            "minimum": 1
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Expected optimistic locking version for PUT updates",
+            "example": 0,
+            "minimum": 0
+          }
+        },
+        "required": [
+          "authorId",
+          "publishedYear"
+        ]
+      },
+      "BookResponse": {
+        "type": "object",
+        "description": "Book representation returned by the API (DTO, prevents lazy-loading/JSON recursion issues)",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Book identifier",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "Title",
+            "example": "Malgudi Days"
+          },
+          "isbn": {
+            "type": "string",
+            "description": "ISBN-10 or ISBN-13",
+            "example": 9788185986005
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre",
+            "example": "Fiction"
+          },
+          "publishedYear": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Publication year",
+            "example": 1943
+          },
+          "authorId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Author identifier",
+            "example": 1
+          },
+          "authorName": {
+            "type": "string",
+            "description": "Author name",
+            "example": "R. K. Narayan"
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Optional category identifier",
+            "example": 1
+          },
+          "categoryName": {
+            "type": "string",
+            "description": "Optional category name",
+            "example": "Fiction"
+          },
+          "totalCopies": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Total copies owned",
+            "example": 3
+          },
+          "availableCopies": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Copies currently available to borrow",
+            "example": 3
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Optimistic locking version",
+            "example": 0
+          }
+        }
+      },
+      "AuthorRequest": {
+        "type": "object",
+        "description": "Request payload for creating or updating an author",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Full name of the author",
+            "example": "R. K. Narayan",
+            "maxLength": 120,
+            "minLength": 0
+          },
+          "bio": {
+            "type": "string",
+            "description": "Short biography of the author",
+            "example": "Indian writer known for Malgudi stories.",
+            "maxLength": 500,
+            "minLength": 0
+          }
+        }
+      },
+      "AuthorResponse": {
+        "type": "object",
+        "description": "Author representation returned by the API (never exposes raw JPA entity)",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Author identifier",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name of the author",
+            "example": "R. K. Narayan"
+          },
+          "bio": {
+            "type": "string",
+            "description": "Biography",
+            "example": "Indian writer known for Malgudi stories."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Optimistic locking version",
+            "example": 0
+          }
+        }
+      },
+      "BorrowBookRequest": {
+        "type": "object",
+        "description": "Payload for borrowing a book copy",
+        "properties": {
+          "borrowerName": {
+            "type": "string",
+            "description": "Name of the borrower",
+            "example": "Asha Menon",
+            "maxLength": 120,
+            "minLength": 0
+          }
+        }
+      },
+      "BorrowRecordResponse": {
+        "type": "object",
+        "description": "Audit record for a book borrow/return transaction",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Borrow record ID",
+            "example": 1
+          },
+          "bookId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Book ID",
+            "example": 1
+          },
+          "bookTitle": {
+            "type": "string",
+            "description": "Book title",
+            "example": "Malgudi Days"
+          },
+          "borrowerName": {
+            "type": "string",
+            "description": "Borrower name",
+            "example": "Asha Menon"
+          },
+          "borrowedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when borrowed"
+          },
+          "returnedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when returned"
+          },
+          "status": {
+            "type": "string",
+            "description": "Borrow status",
+            "example": "BORROWED"
+          }
+        }
+      },
+      "BookPatchRequest": {
+        "type": "object",
+        "description": "Request payload for partially updating a book; at least one field must be provided",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Updated book title",
+            "example": "Malgudi Days (Collector's Edition)",
+            "maxLength": 200,
+            "minLength": 0,
+            "pattern": ".*\\S.*"
+          },
+          "isbn": {
+            "type": "string",
+            "description": "Updated ISBN-10 or ISBN-13",
+            "example": 9788185986005
+          },
+          "genre": {
+            "type": "string",
+            "description": "Updated genre",
+            "example": "Classic Fiction",
+            "maxLength": 60,
+            "minLength": 0,
+            "pattern": ".*\\S.*"
+          },
+          "publishedYear": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Updated publication year",
+            "example": 1943,
+            "minimum": 1
+          },
+          "authorId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Updated author ID",
+            "example": 1,
+            "minimum": 1
+          },
+          "totalCopies": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Updated total copies",
+            "example": 5,
+            "minimum": 1
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Expected optimistic locking version",
+            "example": 0,
+            "minimum": 0
+          }
+        }
+      },
+      "Pageable": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PagedResponse": {
+        "type": "object",
+        "description": "Paginated collection response envelope",
+        "properties": {
+          "content": {
+            "type": "array",
+            "description": "Items on the current page",
+            "items": {
+              "type": "object"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Zero-based page index",
+            "example": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Page size",
+            "example": 5
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total number of matching items",
+            "example": 3
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Total number of pages",
+            "example": 1
+          },
+          "first": {
+            "type": "boolean",
+            "description": "Whether this is the first page",
+            "example": true
+          },
+          "last": {
+            "type": "boolean",
+            "description": "Whether this is the last page",
+            "example": true
+          },
+          "sort": {
+            "type": "string",
+            "description": "Active sort specification",
+            "example": "title: ASC"
+          }
+        }
+      }
+    }
+  }
+}
