@@ -1,0 +1,14 @@
+2026-12-30 10:00:00.120 INFO  [correlationId=none] Assignment9Application - Starting Assignment 9 Student Management application
+2026-12-30 10:00:02.458 INFO  [correlationId=none] Assignment9Application - Application started successfully: name=assignment-9, profiles=default, port=8080
+2026-12-30 10:01:00.105 INFO  [correlationId=req-1001-create] StudentController - Incoming request received: action=createStudent
+2026-12-30 10:01:00.148 INFO  [correlationId=req-1001-create] StudentService - Student created successfully: studentId=1, grade=A
+2026-12-30 10:01:05.012 INFO  [correlationId=req-1002-fetch] StudentController - Incoming request received: action=getStudentById, studentId=1
+2026-12-30 10:02:00.304 INFO  [correlationId=req-1003-invalid] StudentController - Incoming request received: action=createStudent
+2026-12-30 10:02:00.306 WARN  [correlationId=req-1003-invalid] StudentService - Student validation failed: Invalid marks value (105). Allowed range is 0 to 100
+2026-12-30 10:02:45.882 WARN  [correlationId=7d4e9a10-3b2c-4f88-9c61-01ab23cd45ef] CorrelationIdFilter - Invalid X-Correlation-ID header received; generated a new correlation ID
+2026-12-30 10:02:45.884 INFO  [correlationId=7d4e9a10-3b2c-4f88-9c61-01ab23cd45ef] StudentController - Incoming request received: action=getAllStudents
+2026-12-30 10:02:45.899 INFO  [correlationId=7d4e9a10-3b2c-4f88-9c61-01ab23cd45ef] StudentService - Retrieved 1 student record(s)
+2026-12-30 10:03:00.511 INFO  [correlationId=req-1004-missing] StudentController - Incoming request received: action=getStudentById, studentId=99
+2026-12-30 10:03:00.515 WARN  [correlationId=req-1004-missing] StudentService - Student lookup failed: studentId=99 not found
+2026-12-30 10:03:30.720 INFO  [correlationId=req-1005-error] StudentController - Incoming request received: action=getAllStudents
+2026-12-30 10:03:30.742 ERROR [correlationId=req-1005-error] StudentService - Student operation failed due to an unexpected service error: operation=getAllStudents, errorType=DataAccessResourceFailureException

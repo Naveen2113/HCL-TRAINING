@@ -1,0 +1,9 @@
+target/
+logs/
+*.log
+!submission/Sample-Sanitized-Logs.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
